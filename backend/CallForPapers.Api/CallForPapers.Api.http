@@ -1,0 +1,24 @@
+@api = http://localhost:5054
+
+GET {{api}}/api/health
+
+###
+GET {{api}}/api/events
+
+###
+GET {{api}}/api/events?family=Research&openOnly=true&sort=deadline
+
+###
+GET {{api}}/api/events?q=hackathon&city=Jaffna
+
+###
+GET {{api}}/api/events/demo-computing-conference
+
+###
+GET {{api}}/api/fields
+
+###
+GET {{api}}/api/event-types
+
+###
+GET {{api}}/api/organisers

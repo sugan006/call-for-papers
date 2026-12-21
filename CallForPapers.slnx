@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/CallForPapers.Api/CallForPapers.Api.csproj" />
+    <Project Path="backend/CallForPapers.Tests/CallForPapers.Tests.csproj" />
+  </Folder>
+</Solution>
