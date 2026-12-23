@@ -91,3 +91,96 @@ export interface EventSearch {
   page?: number;
   pageSize?: number;
 }
+
+export type EventStatus = "Draft" | "Published" | "Archived";
+export type SubmissionStatus = "Pending" | "Approved" | "Rejected";
+
+/** Event details as sent to and from the API forms. Empty values are left out. */
+export interface EventInput {
+  title: string;
+  summary?: string | null;
+  eventTypeSlug: string;
+  fieldSlugs: string[];
+  organiserName: string;
+  organiserWebsite?: string | null;
+  organiserKind?: OrganiserKind | null;
+  mode: EventMode;
+  city?: string | null;
+  venue?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  submissionDeadline?: string | null;
+  notificationDate?: string | null;
+  cameraReadyDate?: string | null;
+  fee?: string | null;
+  publisher?: string | null;
+  officialUrl: string;
+}
+
+export interface AdminEventInput extends EventInput {
+  status: EventStatus;
+  isVerified: boolean;
+}
+
+export interface AdminDashboard {
+  pendingSubmissions: number;
+  publishedUpcoming: number;
+  drafts: number;
+  unverified: number;
+}
+
+export interface AdminEventListItem {
+  id: number;
+  slug: string;
+  title: string;
+  organiserName: string;
+  type: string;
+  startDate: string;
+  submissionDeadline: string | null;
+  status: EventStatus;
+  isVerified: boolean;
+  updatedAt: string;
+}
+
+export interface AdminEvent {
+  id: number;
+  slug: string;
+  status: EventStatus;
+  isVerified: boolean;
+  verifiedAt: string | null;
+  organiserSlug: string;
+  createdAt: string;
+  updatedAt: string;
+  event: EventInput;
+}
+
+export interface SubmissionListItem {
+  id: number;
+  title: string;
+  organiserName: string;
+  startDate: string;
+  submitterName: string;
+  submitterEmail: string;
+  status: SubmissionStatus;
+  createdAt: string;
+}
+
+export interface SubmissionDetail {
+  id: number;
+  status: SubmissionStatus;
+  submitterName: string;
+  submitterEmail: string;
+  notesForAdmin: string | null;
+  reviewNote: string | null;
+  eventId: number | null;
+  createdAt: string;
+  reviewedAt: string | null;
+  event: EventInput;
+}
+
+/** Result of a form submission handled by a Server Action or a client fetch. */
+export interface FormState {
+  ok?: boolean;
+  message?: string;
+  errors?: Record<string, string>;
+}

@@ -22,3 +22,41 @@ GET {{api}}/api/event-types
 
 ###
 GET {{api}}/api/organisers
+
+### Submit an event (public)
+POST {{api}}/api/submissions
+Content-Type: application/json
+
+{
+  "title": "Test Symposium on Data Science",
+  "eventTypeSlug": "symposium",
+  "fieldSlugs": ["computing"],
+  "organiserName": "Test University",
+  "mode": "InPerson",
+  "city": "Jaffna",
+  "startDate": "2027-03-15",
+  "submissionDeadline": "2027-02-01",
+  "officialUrl": "https://example.com/symposium",
+  "submitterName": "Test Person",
+  "submitterEmail": "test@example.com"
+}
+
+### Admin login: copy the token into @token below
+POST {{api}}/api/admin/auth/login
+Content-Type: application/json
+
+{
+  "email": "your-admin-email",
+  "password": "your-admin-password"
+}
+
+###
+@token = paste-token-here
+
+### Admin dashboard
+GET {{api}}/api/admin/dashboard
+Authorization: Bearer {{token}}
+
+### Pending submissions
+GET {{api}}/api/admin/submissions?status=Pending
+Authorization: Bearer {{token}}
